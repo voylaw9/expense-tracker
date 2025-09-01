@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 from datetime import date
-from decimal import Decimal, ROUND_HALF_UP
-from typing import Dict, Any, List, Optional
+from decimal import ROUND_HALF_UP, Decimal
+from typing import Any, Dict, List, Optional
+
 from .models import Expense
 
 

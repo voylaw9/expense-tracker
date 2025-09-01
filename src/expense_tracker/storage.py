@@ -1,8 +1,9 @@
 from __future__ import annotations
+
 import json
 import os
 from pathlib import Path
-from typing import Dict, Any, Tuple, Optional
+from typing import Any, Dict, Optional, Tuple
 
 
 def default_data_path() -> Path:
