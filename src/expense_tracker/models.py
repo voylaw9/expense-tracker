@@ -1,13 +1,24 @@
 from dataclasses import dataclass, asdict
 from typing import Optional, Dict, Any
 
-@dataclass
+
+@dataclass(frozen=True, slots=True)
 class Expense:
-    id: str
-    date: str            # YYYY-MM-DD
+    id: int
+    date: str  # ISO YYYY-MM-DD
     description: str
-    amount_cents: int    # store integer cents
+    amount_cents: int
     category: Optional[str] = None
 
-def expense_to_dict(e: "Expense") -> Dict[str, Any]:
-    return asdict(e)
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+    @staticmethod
+    def from_dict(d: Dict[str, Any]) -> "Expense":
+        return Expense(
+            id=int(d["id"]),
+            date=str(d["date"]),
+            description=str(d["description"]),
+            amount_cents=int(d["amount_cents"]),
+            category=d.get("category"),
+        )
