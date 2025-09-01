@@ -1,8 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
-.pytest_cache/
+*.pyo
+*.DS_Store
 .coverage
+.pytest_cache/
 dist/
 build/
 *.egg-info/
